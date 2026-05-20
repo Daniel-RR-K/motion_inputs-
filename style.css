@@ -1,0 +1,379 @@
+/* Lock scroll until you remove this class in JS after DP */
+body.lockScroll {
+  overflow: hidden;
+}
+
+/* Global body background */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  /* Base color */
+  background-color: #0a0014; /* deep purple/black */
+
+  /* Layer 1: horizontal grid lines */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 0, 255, 0.25) 0px,
+      rgba(255, 0, 255, 0.25) 2px,
+      transparent 2px,
+      transparent 40px
+    ),
+
+  /* Layer 2: perspective vertical lines from left */
+    repeating-linear-gradient(
+      75deg,
+      rgba(0, 255, 255, 0.25) 0px,
+      rgba(0, 255, 255, 0.25) 2px,
+      transparent 2px,
+      transparent 80px
+    ),
+
+  /* Layer 3: perspective vertical lines from right */
+    repeating-linear-gradient(
+      105deg,
+      rgba(0, 255, 255, 0.25) 0px,
+      rgba(0, 255, 255, 0.25) 2px,
+      transparent 2px,
+      transparent 80px
+    );
+
+  background-size: cover;
+  background-attachment: fixed; /* makes it feel infinite */
+}
+
+/* Fullscreen black input area */
+#inputScreen {
+  background: black;
+  width: 100%;
+  height: 100vh; /* full screen */
+  position: relative; /* so children can be absolutely positioned */
+}
+
+/* Required Input Display (centered in black area) */
+#requiredInputs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 40px;
+  font-size: 96px;
+  font-family: monospace;
+  z-index: 10;
+}
+
+/* Individual required inputs (arrows) */
+.req {
+  padding: 30px;
+  border: none;
+  background: none;
+  font-size: 96px;
+  font-family: monospace;
+  color: white; /* default color on black */
+  transition: color 0.2s ease;
+}
+
+/* Lit (in sequence) */
+.req.lit {
+  color: yellow;
+}
+
+/* Success (full DP complete) */
+.req.success {
+  color: #00ff00;
+}
+
+/* Punch icon inside the P slot */
+.sf6-icon {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  /* base: white fist on black circle */
+  filter: brightness(0) invert(1); /* normalize fist to pure white */
+  transition: filter 0.2s ease;
+}
+
+/* When P is lit (yellow) */
+.req.lit .sf6-icon {
+  filter: brightness(0) invert(1)
+          sepia(1) saturate(5000%) hue-rotate(10deg);
+}
+
+/* When P is success (green) */
+.req.success .sf6-icon {
+  filter: brightness(0) invert(1)
+          sepia(1) saturate(5000%) hue-rotate(90deg);
+}
+
+.controlicon {
+    width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: inline-block;
+  /* base: white fist on black circle */
+  filter: brightness(1) invert(0); /* normalize fist to pure white */
+  transition: filter 0.2s ease;
+}
+
+#timingMessage {
+  position: absolute;
+  top: calc(50% + 120px); /* below the required inputs */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffcc00; /* soft yellow */
+  font-family: monospace;
+  font-size: 28px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Controls window (locked to black screen, not the whole page) */
+#controlsWindow {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%); /* centers it horizontally */
+
+  background: rgba(0,0,0,0.6);
+  color: white;
+
+  padding: 20px 30px; /* bigger box */
+  font-family: monospace;
+  font-size: 26px; /* larger text */
+  border-radius: 10px;
+  border: 2px solid white;
+
+  z-index: 20;
+  line-height: 1.4;
+  text-align: center; /* center the text inside */
+}
+
+
+/* Input Log (locked to black screen) */
+#inputDisplay {
+  display: none !important;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  padding: 10px;
+  font-family: monospace;
+  border-radius: 6px;
+  width: 200px;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  z-index: 20;
+}
+
+.inputEntry {
+  padding: 2px 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+
+/* Next page content (scrolls under nothing) */
+#nextPage {
+  min-height: 100vh;
+  padding: 80px;
+  font-family: sans-serif;
+  color: #222;
+  position: relative;
+  z-index: 1; /* below any overlay from the first screen */
+}
+
+/* ============================
+   TITLE (NOT FLOATING)
+   ============================ */
+
+.page-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  color: #f8dbff;
+  font-weight: 700;
+}
+
+/* ============================
+   GRID LAYOUT (MATCHES SKETCH)
+   ============================ */
+
+.motion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+  "block1 block2"
+  "middle middle"
+  "pros cons"
+  "bottom bottom"
+  "visuals honors";
+
+  gap: 30px;
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto 100px auto;
+}
+
+/* Assign grid areas */
+.block-1 { grid-area: block1; }
+.block-2 { grid-area: block2; }
+.block-pros { grid-area: pros; }
+.block-cons { grid-area: cons; }
+.block-bottom { grid-area: bottom; }
+.block-visuals { grid-area: visuals;}
+.block-honors { grid-area: honors;}
+
+/* ============================
+   FLOATING BLOCKS
+   ============================ */
+
+.float-block {
+  position: relative;
+  background: rgba(20, 20, 20, 0.85);
+  padding: 30px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* ============================
+   SF6 PLAYER 1 HOVER EFFECT
+   ============================ */
+
+.float-block:hover {
+  transform: scale(1.03);
+  border-color: #ed4dff;
+  box-shadow: 0 0 25px rgba(255, 77, 228, 0.6);
+  background: rgba(90, 30, 88, 0.9);
+}
+
+/* ============================
+   TEXT STYLING
+   ============================ */
+
+.float-block h2 {
+  margin-top: 0;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.float-block p {
+  color: #e0e0e0;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+/* ============================
+   RESPONSIVE BEHAVIOR
+   ============================ */
+
+@media (max-width: 900px) {
+  .motion-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "block1"
+      "block2"
+      "pros"
+      "cons"
+      "bottom"
+      "honors";
+  }
+}
+
+/* Middle full‑width block */
+.block-middle {
+  grid-area: middle;
+}
+
+/* ============================
+   SF6 P1 SELECT OVERLAY (BOTTOM RIGHT)
+   ============================ */
+
+.float-block {
+  position: relative; /* required for overlay positioning */
+}
+
+.p1-overlay {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+
+  padding: 6px 14px;
+  background: rgba(255, 193, 245, 0.95);
+  color: #000;
+
+  font-family: 'Press Start 2P', monospace; /* arcade-style font */
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  border-radius: 4px;
+
+  /* start hidden */
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Show P1 badge on hover */
+.float-block:hover .p1-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visual-example {
+  width: 100%;
+  max-width: 350px; /* adjust to taste */
+  margin: 12px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.visual-example img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.visual-example.small {
+  max-width: 200px;
+}
+
+.visual-example.large {
+  max-width: 500px;
+}
+
+.visual-example.tiny { 
+  max-height: 100px;
+}
+
+.inline-image {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.inline-image img {
+  height: 27px; /* sweet spot for inline icons */
+  width: auto;
+  vertical-align: middle;
+}
+

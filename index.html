@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fighting Game Input Display</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body class="lockScroll">
+
+  <!-- FULLSCREEN BLACK DP INPUT SCREEN -->
+  <div id="inputScreen">
+
+    <!-- Controls window (locked to DP screen) -->
+    <div id="controlsWindow">
+      <strong>Controls</strong><br>
+      Arrow Keys<br>
+      <img src="images/Punch_Icon.png" class="controlicon"> - Z
+    </div>
+
+    <!-- Required Input Display (centered) -->
+    <div id="requiredInputs">
+      <div class="req" data-input="6">→</div>
+      <div class="req" data-input="2">↓</div>
+      <div class="req" data-input="3">↘</div>
+      <div class="req" data-input="P">
+        <img src="images/Punch_Icon.png" class="sf6-icon" alt="Punch">
+      </div>
+    </div>
+
+    <div id="timingMessage"></div>
+
+    <!-- Live Input Log (locked to DP screen) -->
+    <div id="inputDisplay"></div>
+
+  </div>
+
+  <!-- TITLE (NOT FLOATING) -->
+  <h1 class="page-title">Motion Inputs — Let’s Talk About It</h1>
+
+  <!-- FLOATING GRID LAYOUT -->
+  <div class="motion-grid">
+
+    <section class="float-block block-1">
+  <div class="p1-overlay">P1</div>
+
+  <h2>What Are Motion Inputs?</h2>
+
+  <p>
+    Motion inputs are a term in Fighting games describing the act of performing multiple directional inputs 
+    along with a button press to activate a special move. For example: Down → Down‑Right → Right + Punch for 
+    Street Fighter’s Ryu will activate his Hadoken special move. <div class="visual-example.small">
+  <img src="images/ryu-hadouken.gif">
+</div>
+
+
+  <p>
+    Historically, motion inputs have been ingrained in the fighting game genre since the original 1987 
+    Street Fighter where characters would have a handful of special moves to expand their fighting styles 
+    and arsenal. Ever since then, motion inputs have been a staple in almost every fighting game in one 
+    way or another, from Street Fighter’s fireball and dragon punch, to Tekken’s Electric Wind God Fist, 
+    all the way to Mortal Kombat’s Fatalities. <div class="visual-example.small"> <img src="images/ewgf.gif"> <img src="images/mkfat.png"> </div>
+  </p>
+
+</section>
+
+</p>
+    </section>
+
+    <section class="float-block block-2">
+  <div class="p1-overlay">P1</div>
+
+  <h2>How Do We Talk About Motion Inputs?</h2>
+
+  <p>
+    While tangential and on the surface a simple question, the way the Fighting Game Community 
+    (from here on referred to as the FGC) talks about motion inputs is unique. Not all games have 
+    the same amount of buttons, names for buttons, or names for directional inputs, which presents 
+    an interesting dilemma—especially when trying to communicate in writing where things can get 
+    very confusing very quickly. For example: QCF, Quarter Circle Forward, Down–Down‑Forward–Forward, and
+    <span class="inline-image"><img src="images/236_W.png"></span>  are all ways to express the same series of inputs. How does this 
+    community bridge this gap? The answer is something called Numpad notation.
+  </p>
+
+  <div><img src="images/numpad_notation.png"> </div>
+
+  <p>
+    Numpad notation presents a way to represent directional inputs from any controller in any game 
+    as a number mapped to the layout of a computer’s numpad (see above image). This solves our issue 
+    as special moves can also be translated to this universal language. Our fireball, QCF 
+    <span class="inline-image"><img src="images/FIREBALL_WHITE.png"> </span> becomes <strong>236</strong>, our Dragon Punch, the Z‑motion 
+    <span class="inline-image"><img src="images/DP_WHITE.png"></span> becomes <strong>623</strong>, etc.
+  </p>
+
+</section>
+
+
+    <section class="float-block block-middle">
+  <div class="p1-overlay">P1</div>
+
+  <h2>Introduction to the Discourse</h2>
+
+  <p>
+    Before diving into the strengths and weaknesses of motion inputs, it’s important to understand why this 
+    topic sparks such passionate debate within the FGC. Motion inputs aren’t just mechanical commands—they 
+    sit at the intersection of tradition, accessibility, identity, and game design philosophy. For some 
+    players, motions represent the “language” of fighting games, a shared heritage that connects modern 
+    titles to their arcade roots. For others, they symbolize an outdated barrier that prevents new players 
+    from enjoying the genre’s depth.
+  </p>
+
+  <p>
+    These differing perspectives create a unique tension: fighting games are both competitive and communal, 
+    both technical and expressive, and motion inputs often become the focal point where these values collide. 
+    This is why discussions about motions can feel so charged—they’re not just about inputs, but about what 
+    fighting games should be.
+  </p>
+
+</section>
+
+
+    <section class="float-block block-pros">
+  <div class="p1-overlay">P1</div>
+
+  <h2>Pros</h2>
+
+  <p>
+    Supporters of motion inputs argue that they add a layer of intentionality, expression, and physicality 
+    that defines the genre. Because motions require a deliberate sequence of inputs, they prevent accidental 
+    special moves and ensure that powerful actions come from purposeful execution rather than random button 
+    presses. This creates a satisfying skill curve: as players improve, their hands begin to “speak the 
+    language” of the game, turning motions into muscle memory that feels rewarding to perform.
+  </p>
+
+  <p>
+    Motion inputs also contribute to character identity. Ryu’s fireball doesn’t just look iconic, it feels 
+    iconic because the 236 motion is tied to decades of tradition. In this way, motions become part of the 
+    game’s rhythm and texture, giving fighting games a tactile depth that many players consider essential 
+    to the genre’s soul.
+  </p>
+
+</section>
+
+
+    <section class="float-block block-cons">
+  <div class="p1-overlay">P1</div>
+
+  <h2>Cons</h2>
+
+  <p>
+    On the other hand, critics argue that motion inputs create an unnecessary barrier to entry, especially 
+    for new players who struggle to perform even basic special moves under pressure. While veterans see 
+    motions as expressive, beginners often experience them as frustrating roadblocks that prevent them from 
+    accessing a character’s full toolkit. This can make early matches feel lopsided—not because of strategic 
+    differences, but because one player can consistently execute moves while the other cannot.
+  </p>
+
+  <p>
+    Some also argue that motions are relics of arcade hardware limitations, and that modern controllers and 
+    modern audiences don’t require such complexity to achieve depth. For these players, simplified inputs or 
+    one‑button specials allow the strategy of fighting games to shine without the mechanical gatekeeping that 
+    motions sometimes impose.
+  </p>
+
+</section>
+
+    <section class="float-block block-bottom">
+  <div class="p1-overlay">P1</div>
+
+  <h2>Conclusion</h2>
+
+  <p>
+    Motion inputs sit at the center of one of the longest running conversations in the FGC. They’re more 
+    than just commands—they’re a cultural artifact, a skill check, a design philosophy, and a point of 
+    identity for entire franchises. Whether someone sees them as a satisfying expression of mastery or an 
+    outdated barrier to entry often depends on their history with the genre, their goals as a player, and 
+    the games they grew up with.
+  </p>
+
+  <p>
+    What’s clear, however, is that motion inputs have shaped how fighting games feel, how they’re taught, 
+    and how players communicate with each other. As the genre continues to evolve, the debate around motions 
+    will evolve with it, but their legacy—and the passion they inspire—remains undeniable.
+  </p>
+
+</section>
+
+<section class="float-block block-visuals">
+  <div class="p1-overlay">P1</div>
+  <div class="visual-example"><img src="images/Raging_storm.gif"></div>
+  <div class="visual-example"><img src="images/tyrant-rave-sol-badguy.gif"></div>
+  <div class="visual-example"><img src="images/SPD.gif"></div>
+  <div class="visual-example"><img src="images/goldlewis-guilty-gear.gif"></div>
+</section>
+
+
+<section class="float-block block-honors">
+  <div class="p1-overlay">P1</div>
+
+  <h2>Honorable Mentions</h2>
+
+  <p>
+    No discussion of motion inputs would be complete without acknowledging some of the more infamous or 
+    unusual commands that have appeared across fighting game history. The “pretzel motion,” often written 
+    as 6321463214, is a legendary example—famously required for Geese Howard’s Raging Storm in the King of 
+    Fighters series. It’s a motion so complex that it became a rite of passage for arcade players who 
+    wanted to prove they had the hands for SNK games.
+  </p>
+
+  <p>
+    Guilty Gear Strive, meanwhile, takes a different approach: many of its Overdrives use simplified 
+    quarter‑circle or half‑circle motions, but the series is also known for older, more eccentric commands 
+    like the 632146H supers from previous titles. Tekken’s Electric Wind God Fist demands frame‑perfect 
+    timing rather than a specific motion, showcasing another style of executional challenge.
+  </p>
+
+  <p>
+    Another iconic category of inputs are the rotational motions—360°, 720°, and even 1080° commands. Used 
+    by characters like Zangief in Street Fighter and Goldlewis Dickinson in Guilty Gear Strive. These moves 
+    require players to rotate the stick in a full circle (or multiple circles), often while buffering the 
+    motion during movement or jumps to avoid accidental jumps. Mastering these rotations is a hallmark of 
+    dedicated grappler players and adds a unique physicality to their playstyle.
+  </p>
+
+  <p>
+    These oddities highlight just how diverse and experimental motion design has been over the decades, 
+    and they remind us that the genre’s history is full of creativity, challenge, and occasionally, pure 
+    chaos.
+  </p>
+
+</section>
+
+
+  </div>
+
+  <script src="motion_inputs.js"></script>
+</body>
+</html>
